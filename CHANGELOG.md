@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the HVV Hamburg integration, created from the Gladys JavaScript template.
+- Next departures of buses, trains and ferries of an HVV station, read from the Geofox GTI web service (cloud, Germany): a read-only station device with the minutes to the next departure, its delay and its line.
+- Configuration: API account (user and secret password), station, number of departures, walking time, delay alert and refresh interval, with a "Test the connection" button.
+- Scene triggers "Departure delayed" and "Departure cancelled", scene actions "Get the next departure" and "Refresh the departures", and a "Next departures" dashboard widget.
+- Manifest texts, documentation and messages in English, French, German and Spanish; a new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, no upgrade needed).
+
+### Removed
+
+- The demonstration devices, weather provider, scene entries and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hvv-hamburg/commits/main

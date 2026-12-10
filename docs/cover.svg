@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#005ca9"/>
+  <rect y="400" width="800" height="134" fill="#00417a"/>
+  <rect y="392" width="800" height="12" fill="#e2001a"/>
+  <!-- Pictogram: a train front with a clock-like departure board above -->
+  <rect x="270" y="60" width="260" height="64" rx="12" fill="#ffffff"/>
+  <text x="300" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#e2001a">U1</text>
+  <text x="372" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" fill="#00417a">3 min</text>
+  <rect x="310" y="150" width="180" height="190" rx="28" fill="#ffffff"/>
+  <rect x="330" y="172" width="140" height="70" rx="12" fill="#005ca9"/>
+  <rect x="330" y="258" width="140" height="10" fill="#e2001a"/>
+  <circle cx="348" cy="300" r="14" fill="#ffc400"/>
+  <circle cx="452" cy="300" r="14" fill="#ffc400"/>
+  <rect x="340" y="340" width="12" height="44" fill="#ffffff"/>
+  <rect x="448" y="340" width="12" height="44" fill="#ffffff"/>
+  <!-- Rails -->
+  <rect x="0" y="420" width="800" height="8" fill="#9db9d1"/>
+  <text x="400" y="490" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">HVV Hamburg</text>
+</svg>

@@ -1,31 +1,30 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// `gladys-assistant-integration.json`. This module provides the defaults and
+// normalizes the received object so the rest of the code never meets
+// `undefined` or a number sent as a string.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+// MUST stay consistent with the `default` values of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  username: '',
+  password: '',
+  station_name: '',
+  max_departures: 5,
+  walking_time: 0, // minutes: departures earlier than this are of no use
+  delay_threshold: 5, // minutes of delay that fire the `departure_delayed` trigger
+  poll_frequency: 120, // seconds between two reads of the departures
 };
+
+const toNumber = (value, fallback, min, max) => {
+  const number = Number(value ?? fallback);
+  if (!Number.isFinite(number)) {
+    return fallback;
+  }
+  return Math.min(max, Math.max(min, number));
+};
+
+const toText = (value) => (typeof value === 'string' ? value.trim() : '');
 
 /**
  * Merge the user config with the defaults.
@@ -33,13 +32,22 @@ export const DEFAULT_CONFIG = {
  */
 export function normalizeConfig(raw = {}) {
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    username: toText(raw.username),
+    // A password is kept as typed: only the ends are never meaningful.
+    password: toText(raw.password),
+    station_name: toText(raw.station_name),
+    max_departures: Math.round(toNumber(raw.max_departures, DEFAULT_CONFIG.max_departures, 1, 10)),
+    walking_time: Math.round(toNumber(raw.walking_time, DEFAULT_CONFIG.walking_time, 0, 60)),
+    delay_threshold: Math.round(
+      toNumber(raw.delay_threshold, DEFAULT_CONFIG.delay_threshold, 1, 60),
+    ),
+    poll_frequency: Math.round(
+      toNumber(raw.poll_frequency, DEFAULT_CONFIG.poll_frequency, 60, 3600),
+    ),
   };
+}
+
+/** True when the credentials and the station are filled in. */
+export function isConfigured(config) {
+  return Boolean(config.username && config.password && config.station_name);
 }
