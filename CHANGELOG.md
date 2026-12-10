@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - First version of the HVV Hamburg integration, created from the Gladys JavaScript template.
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather provider, scene entries and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-hvv-hamburg/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-hvv-hamburg/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-hvv-hamburg/releases/tag/v1.1.0
