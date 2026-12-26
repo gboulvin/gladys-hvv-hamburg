@@ -30,20 +30,22 @@ export function signBody(body, password) {
   return createHmac('sha1', password).update(body).digest('base64');
 }
 
+// Date formatters hold native memory the GC does not see: build this one once
+// and reuse it, instead of at every call.
+const GTI_TIME_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: HVV_TIME_ZONE,
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
 /** Date and time as the GTI expects them (`dd.MM.yyyy`, `HH:mm`, Hamburg time). */
 export function formatGtiTime(date) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: HVV_TIME_ZONE,
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(date)
-      .map((part) => [part.type, part.value]),
+    GTI_TIME_FORMAT.formatToParts(date).map((part) => [part.type, part.value]),
   );
   return {
     date: `${parts.day}.${parts.month}.${parts.year}`,
